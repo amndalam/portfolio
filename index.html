@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232a1a5e%27/%3E%3Ctext x=%2729%27 y=%2746%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-style=%27italic%27 font-size=%2742%27 fill=%27%23fff%27%3Ea%3C/text%3E%3Ccircle cx=%2747%27 cy=%2744%27 r=%274.5%27 fill=%27%23C0B0E8%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanda Lam · UGC Creator</title>
+<meta name="description" content="Story-led UGC for family, home, baby and wellness brands, from a Melbourne mum of two and founder who buys her own ads.">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE: calm, premium, quietly confident; the videos do the talking.
+   IDEA: a clean editorial portfolio with a live reel of her real videos right under the headline.
+   PICTURE: five tall 9:16 videos playing silently, hooks set in serif.
+   COLOUR and TYPE: white, ink #2a1a5e, lavender #C0B0E8 as the one accent; Instrument Serif + Inter.
+   LAYOUT: nav, centred hero, live reel, stats, brands, filterable work grid, agency feature, hook test, why, offers, process, reviews, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121022);--bg2:light-dark(#f4f0fa,#1a1730);--tile:light-dark(#ece6f7,#221f3b);
+--ink:light-dark(#2a1a5e,#f2f0fb);--soft:light-dark(#55516e,#b9b5d4);--line:light-dark(#e4def2,#2e2a4a);
+--acc:#C0B0E8;--sage:#D1DBCB;--sageink:#1C4026;--btn:light-dark(#2a1a5e,#f2f0fb);--btnink:light-dark(#ffffff,#2a1a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.card{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,4.6vw,52px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding:clamp(48px,7vw,88px) 0}
+.soft{color:var(--soft)}
+.pill.green{background:var(--sage);color:var(--sageink)}
+.pill{display:inline-block;background:var(--acc);color:#2a1a5e;padding:5px 14px;border-radius:99px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font:500 16px Inter,sans-serif;text-decoration:none;background:var(--btn);color:var(--btnink);border:1px solid var(--btn);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #8f87e0;outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;letter-spacing:-.5px;text-decoration:none}.logo .dot{color:#8A74D0}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+nav li a{display:block;padding:10px 12px;text-decoration:none;font-size:15px;border-radius:99px}
+nav li a:hover{background:var(--bg2)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+.hero{text-align:center;padding:clamp(36px,6vw,88px) 0 32px}
+.hero h1{font-size:clamp(42px,6.4vw,78px);max-width:1000px;margin:24px auto 22px}
+.hero .lead{font-size:18px;max-width:620px;margin:0 auto 32px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* video tiles */
+.tile{position:relative;display:block;width:100%;padding:0;border:0;background:var(--tile);border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font:inherit;transition:transform .3s ease}
+.tile:hover{transform:translateY(-5px)}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(10,8,25,.72));pointer-events:none}
+.tile .cap{position:absolute;z-index:1;left:14px;right:14px;bottom:14px}
+.tile .t{display:block;font-family:"Instrument Serif",serif;font-size:clamp(18px,1.8vw,24px);line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.tile .c{display:block;font-size:13px;margin-top:6px;opacity:.9}
+.tile .snd{position:absolute;z-index:1;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center}
+.tile .snd svg{width:18px;height:18px;stroke:#2a1a5e}
+.tile .tag{position:absolute;z-index:1;top:12px;left:12px;font-size:12px;font-weight:600;background:var(--acc);color:#2a1a5e;border-radius:99px;padding:3px 10px}
+
+.reel{max-width:1340px;margin:0 auto;padding:24px max(4vw,16px) 56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.reel .tile{aspect-ratio:9/16}
+
+.stats{border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding-block:32px}
+.stats b{display:block;font:400 clamp(38px,4.4vw,50px)/1 "Instrument Serif",serif;white-space:nowrap}
+.stats span{font-size:14px;color:var(--soft)}
+.brands{text-align:center;padding:36px 0;font-size:15px;color:var(--soft)}
+.brands strong{color:var(--ink);font-weight:500}
+
+.logos{padding:44px 0;background:light-dark(#D1DBCB,#1d2a20)}
+.logos .lhead p{color:light-dark(#1C4026,#cfe0c6)}.logos .lhead b{color:light-dark(#1C4026,#e3eedc)}
+.lhead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.lhead b{font:400 clamp(52px,6vw,72px)/1 "Instrument Serif",serif}
+.lhead p{max-width:440px;color:var(--soft)}
+.lwall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.lwall li{height:84px;border:0;border-radius:14px;display:grid;place-items:center;padding:10px 14px;text-align:center;font:500 15px/1.2 Inter,sans-serif;color:var(--soft);background:var(--bg)}
+.lwall img{max-width:82%;max-height:54px;object-fit:contain}
+@media(max-width:900px){.lwall{grid-template-columns:repeat(4,minmax(0,1fr))}.lwall li{height:68px;padding:8px}.lwall img{max-height:40px}}@media(max-width:480px){.lwall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:8px}
+.screen{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#1a1433;box-shadow:0 24px 60px -24px rgba(42,26,94,.45)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen .sbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-height:40px;padding:0 16px;border:0;border-radius:99px;background:rgba(255,255,255,.92);color:#2a1a5e;font:600 14px Inter,sans-serif;cursor:pointer}
+.screen.live .sbtn{display:none}
+.screen .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#2a1a5e;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.screen .prev{left:10px}.screen .next{right:10px}
+.sinfo .pos{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft)}
+.sinfo h3{font:400 clamp(40px,5vw,64px)/1 "Instrument Serif",serif;margin:10px 0 12px}
+.sinfo .hook{font-size:clamp(18px,2vw,22px);margin:0 0 18px;max-width:480px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.chips span{font-size:13px;font-weight:500;padding:5px 12px;border-radius:99px;background:var(--bg2)}.chips span.t{background:var(--acc);color:#2a1a5e}
+.sctl{display:flex;gap:10px;flex-wrap:wrap}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rail button{flex:0 0 112px;scroll-snap-align:start;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:3px solid transparent;padding:0;background:var(--tile);cursor:pointer;position:relative}
+.rail button img{width:100%;height:100%;object-fit:cover;display:block}
+.rail button span{position:absolute;left:6px;right:6px;bottom:6px;color:#fff;font:600 11px/1.2 Inter,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:left}
+.rail button[aria-current=true]{border-color:#2a1a5e}
+@media(max-width:700px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-22px;padding-inline:22px}.filters::-webkit-scrollbar{display:none}.filters button{flex:0 0 auto}.stage{grid-template-columns:1fr}.screen{max-width:270px;width:100%;margin:0 auto}.sinfo{text-align:center}.sinfo .hook{margin-inline:auto}.chips,.sctl{justify-content:center}.rail button{flex-basis:92px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px}
+.grid .tile{aspect-ratio:9/16}
+.count{font-size:14px;margin-top:18px}
+
+.feature{background:var(--bg2)}
+.feature .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.feature .tile{aspect-ratio:9/16}
+.feature h3{font-size:clamp(28px,3vw,36px);margin:10px 0 12px}
+.feature .k{font-size:13px;color:var(--soft)}
+.mix{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.mix span{font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 9px;white-space:nowrap}
+
+.why .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:40px}
+.why h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;margin-bottom:6px}
+
+.offers{border-top:1px solid var(--ink);margin-top:28px}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:12px 28px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.offer h3{font-size:clamp(26px,2.6vw,32px)}
+.offer .price{font-weight:600;white-space:nowrap}
+.offer .tag{font-size:13px;margin-left:8px;vertical-align:middle}
+.small{font-size:15px;margin-top:18px}
+
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{border-top:1px solid var(--ink);padding-top:16px;counter-increment:s}
+.steps li::before{content:"Step " counter(s);display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.steps h3{font-size:26px;margin-bottom:6px}
+
+.revs{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.revs figure{flex:0 0 min(380px,85%);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.revs blockquote{margin:0;font:400 23px/1.3 "Instrument Serif",serif}
+.revs figcaption{font-size:14px;color:var(--soft)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+
+.contact{background:#2a1a5e;color:#fff;text-align:center}
+.contact h2{font-size:clamp(42px,6vw,68px);margin-bottom:16px}
+.contact .soft{color:#c9c6e0}
+.mail{font-size:19px;font-weight:500;margin:4px 0 26px;word-break:break-all}
+.contact .btn{background:var(--acc);border-color:var(--acc);color:#2a1a5e}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:#6d6890}
+.brief{max-width:640px;margin:40px auto 0;text-align:left;border-top:1px solid #3a3560;padding-top:22px;color:#c9c6e0;font-size:15px}
+.brief b{color:#fff;font-weight:500}
+#copied{display:block;min-height:22px;font-size:14px;margin-top:10px;color:#c9c6e0}
+footer{background:#2a1a5e;color:#8f8ab0;font-size:14px}
+footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* player */
+.player{position:fixed;inset:0;z-index:50;background:rgba(10,8,25,.86);display:none;align-items:center;justify-content:center;padding:20px}
+.player.open{display:flex}
+.player .box{position:relative;height:min(86vh,860px);aspect-ratio:9/16;max-width:100%}
+.player video{width:100%;height:100%;border-radius:18px;background:#000;object-fit:contain}
+.player .info{position:absolute;left:0;right:0;bottom:-46px;color:#fff;text-align:center;font-size:15px}
+.player .x{position:absolute;top:-8px;right:-56px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#2a1a5e;font-size:22px;cursor:pointer}
+@media(max-width:700px){.player .x{right:8px;top:8px}.player .info{bottom:auto;top:-34px}}
+
+@media(max-width:1000px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.reel .tile:nth-child(n+4){display:none}.why .wrap{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.feature .wrap{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
+@media(max-width:600px){
+ .wrap{padding-inline:22px}nav .wrap{gap:10px;row-gap:0;min-height:58px}nav ul{display:flex;order:3;width:100%;margin:0 -4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 8px;gap:2px}nav ul::-webkit-scrollbar{display:none}nav li{flex:0 0 auto}nav li a{padding:7px 9px;font-size:13.5px;white-space:nowrap}html{scroll-padding-top:110px}nav li a.sb,nav li a[aria-current]{background:var(--bg2);font-weight:600}nav .btn{min-height:38px;padding:0 14px;font-size:14px;margin-left:auto}.logo{font-size:24px}
+ .reel{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reel .tile:nth-child(3){display:none}
+ .stats .wrap{grid-template-columns:1fr 1fr}
+ .why .wrap,.steps{grid-template-columns:1fr}
+ .offer{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+ .feature .wrap{grid-template-columns:1fr}.feature .tile{max-width:280px}
+ .tile .t{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top" aria-label="Amanda Lam, home">amanda<span class="dot">.</span>lam</a>
+ <ul><li><a href="#work">Work</a></li><li><a class="sb" href="small-business/index.html">Small business</a></li><li><a href="#offers">Offers</a></li><li><a href="#process">Process</a></li><li><a href="#reviews">Reviews</a></li></ul>
+ <a class="btn" href="#contact">Work with me</a>
+</div></nav>
+
+<header class="hero wrap" id="top">
+ <a class="pill green" href="#contact" style="text-decoration:none">Now booking Q1 2027 content. Get in touch to lock in your spot</a>
+ <h1>I've been the brand buying the ads. Now I make the content that makes them work.</h1>
+ <p class="lead soft">Story-led UGC for family, home, baby and wellness brands, from a Melbourne mum of two who grew her own skincare brand to six figures with paid ads.</p>
+ <div class="ctas"><a class="btn" href="#contact">Book a content chat</a><a class="btn ghost" href="#work">See my work</a></div>
+</header>
+
+<div class="reel" id="reel" aria-label="Featured videos"></div>
+
+<section class="stats" aria-label="Results"><div class="wrap">
+ <div><b>2.94x</b><span>ROAS on recent campaigns</span></div>
+ <div><b>3.28%</b><span>Conversion rate</span></div>
+ <div><b>39.2%</b><span>Hook rate, last 90 days</span></div>
+ <div><b>223K</b><span>Views in the last 30 days</span></div>
+ <div><b>10.1%</b><span>Engagement rate, last 90 days</span></div>
+</div></section>
+
+<section class="logos" aria-label="Brands I've worked with"><div class="wrap">
+ <div class="lhead"><b>70+</b><p>brands have trusted me with their content, from Australian small businesses to household names like The Oodie, HelloFresh and Temple &amp; Webster.</p></div>
+ <ul class="lwall" id="lwall"></ul>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+ <div class="head">
+  <h2>Content that sounds like a friend's recommendation</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter videos by category"></div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="screen">
+   <video id="sv" muted loop playsinline preload="metadata"></video>
+   <button class="sbtn" id="ssnd" type="button" aria-label="Watch with sound">Tap for sound</button>
+   <button class="nav prev" id="sprev" type="button" aria-label="Previous video">&#8249;</button>
+   <button class="nav next" id="snext" type="button" aria-label="Next video">&#8250;</button>
+  </div>
+  <div class="sinfo">
+   <span class="pos" id="spos"></span>
+   <h3 id="sbrand"></h3>
+   <p class="hook" id="shook"></p>
+   <div class="chips" id="schips"></div>
+   <div class="sctl"><button class="btn" id="splay" type="button">Watch with sound</button><button class="btn ghost" id="snext2" type="button">Next video &#8594;</button></div>
+  </div>
+ </div>
+ <div class="rail" id="rail" role="list" aria-label="More videos"></div>
+ <p class="count soft" id="count"></p>
+</div></section>
+
+<section class="feature sec"><div class="wrap">
+ <div id="ft1"></div>
+ <div>
+  <span class="k">Agency campaign · via Sticki Agency</span>
+  <h3>The Y Early Learning Centre</h3>
+  <p class="soft">A real "why we chose here" story for a childcare centre, delivered as two hooks, each in a face-to-camera and a voiceover version, so the agency could test what landed best.</p>
+  <div class="mix"><span>2 hooks</span><span>Face to camera</span><span>Voiceover</span></div>
+ </div>
+ <div id="ft2"></div>
+ <div>
+  <span class="k">Hook testing · equ app</span>
+  <h3>12 ad versions from one shoot</h3>
+  <p class="soft">Three hooks, two middle sections and two calls to action, mixed into twelve ready-to-test ads. This is how I make content for paid ads: give you options, then let the data pick the winner.</p>
+  <div class="mix"><span>3 hooks</span><span>× 2 bodies</span><span>× 2 CTAs</span><span>= 12 ads</span></div>
+ </div>
+</div></section>
+
+<section class="why sec" id="why"><div class="wrap">
+ <h2>A founder's mindset in every video</h2>
+ <div><h3>I create for ROAS, not just views</h3><p class="soft">I've run Skynkare &amp; Co for about two years and grew it to six figures in four months with my own ads, so every hook and script is built for where it will run.</p></div>
+ <div><h3>Real mum life is my everyday</h3><p class="soft">Two little boys, a busy home and a small business. Your product shows up the way it would in real life.</p></div>
+ <div><h3>Careful with wellness claims</h3><p class="soft">Nursing training keeps health messaging accurate and easy to approve.</p></div>
+</div></section>
+
+<section class="sec" id="offers"><div class="wrap">
+ <h2>Ways we can work together</h2>
+ <div class="offers">
+  <div class="offer"><h3>Ad-ready UGC <span class="pill tag">Most popular</span></h3><p class="soft">Built for Meta and TikTok ads, with script, strategy and 3 months paid ad usage included</p><div class="price">Tailored quote</div></div>
+  <div class="offer"><h3>Organic and influencer</h3><p class="soft">Reels posted on @amndalam to an engaged Australian mum audience</p><div class="price">Tailored quote</div></div>
+  <div class="offer"><h3>Raw footage and B-roll</h3><p class="soft">Clean, labelled selects in full 4K, ready for your editors</p><div class="price">Tailored quote</div></div>
+  <div class="offer"><h3>Creative strategy</h3><p class="soft">Concepts, hooks and scripts for every stage of the funnel</p><div class="price">Tailored quote</div></div>
+   <div class="offer"><h3>Small business marketing</h3><p class="soft">Creative and marketing strategy support from someone who runs a small business too. <a href="small-business/index.html">See how I help small businesses</a></p><div class="price">Tailored quote</div></div>
+ </div>
+ <p class="small soft">Most brands start with one ad-ready video. Tell me your budget and goals and I'll shape a package around them, with extra hooks, whitelisting, longer usage and multi-video bundles available.</p>
+</div></section>
+
+<section class="sec" id="process" style="padding-top:0"><div class="wrap">
+ <h2>From booking to final files in about two weeks</h2>
+ <ol class="steps">
+  <li><h3>Book</h3><p class="soft">A simple contract and 50% deposit. Paid deposits get first priority on filming dates.</p></li>
+  <li><h3>Plan</h3><p class="soft">A few questions on goals, audience and placement, then your concept, hooks and script.</p></li>
+  <li><h3>Create</h3><p class="soft">First draft within about 14 days of script approval.</p></li>
+  <li><h3>Approve</h3><p class="soft">You review a watermarked version. Final files are released once the balance is paid.</p></li>
+ </ol>
+</div></section>
+
+<section class="sec" id="reviews" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><h2>What brands are saying</h2><p class="soft" style="margin-top:8px">18 reviews from brands I&#39;ve worked with. Use the arrows or swipe to see them all.</p></div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Previous review">&#8592;</button><button type="button" id="next" aria-label="Next review">&#8594;</button></div></div>
+ <div class="revs" id="revs" tabindex="0" aria-label="Brand reviews"></div>
+</div></section>
+
+<section class="contact sec" id="contact"><div class="wrap">
+ <span class="pill green">Now booking Q1 2027 · Limited spots</span>
+ <h2 style="margin-top:22px">Let's make something that sells.</h2>
+ <p class="soft">Q1 2027 spots are filling, so get in touch early to secure yours. Tell me about your product and I'll come back with ideas, not just a rate card.</p>
+ <p class="mail"><a href="mailto:connectwithamndalam@gmail.com?subject=Content%20collab%20enquiry" style="color:inherit">connectwithamndalam@gmail.com</a></p>
+ <div class="ctas">
+  <button class="btn" type="button" id="copy">Copy my email</button>
+  <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connectwithamndalam@gmail.com&amp;su=Content%20collab%20enquiry" target="_blank" rel="noopener">Email me in Gmail</a>
+ </div>
+ <span id="copied" role="status"></span>
+ <p class="brief"><b>For a faster quote, include:</b> your product and website, whether it's for ads, organic or both, how many videos and hooks, where it will run and for how long, and your ideal timing.</p>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Amanda Lam · UGC creator, Melbourne</span><a href="#top">Back to top</a></div></footer>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player">
+ <div class="box"><video id="pv" controls playsinline></video><button class="x" id="px" type="button" aria-label="Close video">&#215;</button><div class="info" id="pi"></div></div>
+</div>
+
+<script>
+{
+const V=[
+ {f:"arepa",brand:"Arepa",hook:"Gut health that doesn't taste like grass",cat:"Wellness",also:["Recipe"],tag:"Client favourite"},
+ {f:"momcozy",brand:"Momcozy",hook:"The baby buy I'd rebuy",cat:"Parenting",tag:"Black Friday"},
+ {f:"the-y",brand:"The Y ELC",hook:"Why we chose our early learning centre",cat:"Parenting",also:["In-person"],tag:"Agency campaign"},
+ {f:"baeby",brand:"Baeby",hook:"Two kids with eczema means simple skincare",cat:"Body care",tag:""},
+ {f:"fuzzy-friends",brand:"Fuzzy Friends",hook:"The wipes I actually reach for",cat:"Parenting",tag:""},
+ {f:"kosi",brand:"Kosi",hook:"The gift that's actually useful",cat:"Home",tag:"Re-booked"},
+ {f:"young-wonderer",brand:"Young Wonderer",hook:"The brand's favourite hook",cat:"Parenting",tag:"Brand's favourite"},
+ {f:"oodie",brand:"The Oodie",hook:"Cosy, funny and very me",cat:"Home",tag:""},
+ {f:"hellofresh",brand:"HelloFresh",hook:"From fridge to dinner on a busy night",cat:"Recipe",tag:""},
+ {f:"bhumi",brand:"Bhumi",hook:"A slow Mother's Day morning",cat:"Home",tag:""},
+ {f:"angel-delivery",brand:"Angel Delivery",hook:"The most thoughtful gift for a new parent",cat:"Parenting",tag:""},
+ {f:"gaia",brand:"GAIA",hook:"My real postpartum body care",cat:"Body care",tag:""},
+ {f:"divinely-me",brand:"Divinely Me",hook:"Journaling and mental health",cat:"Wellness",tag:""},
+ {f:"nuby",brand:"Nuby",hook:"Bottles, unboxed and tested",cat:"Parenting",tag:""},
+ {f:"moobee",brand:"Moobee",hook:"What nobody tells you about the newborn days",cat:"Parenting",tag:""},
+ {f:"himapure",brand:"Himapure",hook:"Honey, figs and matcha",cat:"Recipe",tag:""},
+ {f:"pharmacy-4-less",brand:"Pharmacy 4 Less",hook:"An in-store shop with me",cat:"In-person",tag:""},
+ {f:"temple-and-webster",brand:"Temple & Webster",hook:"Building and styling our new modular sofa",cat:"Home",tag:"Zero revisions"},
+{f:"pigeon",brand:"Pigeon",hook:"Clean with me: the bottle-washing routine",cat:"Parenting",also:["Home"],tag:""},
+{f:"souper-goodness",brand:"Souper Goodness",hook:"What I'm eating in the fourth trimester",cat:"Wellness",also:["Recipe","Parenting"],tag:""},
+{f:"pond",brand:"POND Bathhouse",hook:"A slow afternoon at the bathhouse",cat:"In-person",tag:""},
+{f:"alba",brand:"Alba Thermal Springs",hook:"Hot springs from above",cat:"In-person",tag:""},
+{f:"equ",brand:"equ",hook:"Sick of starting a new diet every Monday?",cat:"Tech and apps",tag:"1 of 12 ads"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const snd='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+const tile=(v,i)=>`<button type="button" class="tile" data-i="${i}" aria-label="Play ${esc(v.brand)} video with sound">
+ <video muted loop playsinline preload="none" data-poster="posters/${esc(v.f)}.webp" data-src="previews/${esc(v.f)}.mp4"></video>
+ ${v.tag?`<span class="tag">${esc(v.tag)}</span>`:""}<span class="snd">${snd}</span>
+ <span class="cap"><span class="t">${esc(v.hook)}</span><span class="c">${esc(v.brand)} · ${esc(v.cat)}</span></span></button>`;
+
+const LOGOS=[
+ {n:"The Oodie",img:"logos/the-oodie.webp"},
+ {n:"Temple & Webster",img:"logos/temple-and-webster.webp"},
+ {n:"HelloFresh",img:"logos/hellofresh.webp"},
+ {n:"Momcozy",img:"logos/momcozy.webp"},
+ {n:"Ergobaby",img:"logos/ergobaby.webp"},
+ {n:"Pigeon",img:"logos/pigeon.webp"},
+ {n:"Nuby",img:"logos/nuby.webp"},
+ {n:"Ecosa",img:"logos/ecosa.webp"},
+ {n:"Pharmacy 4 Less",img:"logos/pharmacy-4-less.webp"},
+ {n:"Cherub Baby",img:"logos/cherub-baby.webp"},
+ {n:"ErgoTune",img:"logos/ergotune.webp"},
+ {n:"Mumilk",img:"logos/mumilk.webp"},
+ {n:"Baeby",img:"logos/baeby.webp"},
+ {n:"Fuzzy Friends",img:"logos/fuzzy-friends.webp"},
+ {n:"Kosi",img:"logos/kosi.webp"},
+ {n:"Young Wonderer",img:"logos/young-wonderer.webp"},
+ {n:"GAIA",img:"logos/gaia.webp"},
+ {n:"Bhumi",img:"logos/bhumi.webp"},
+ {n:"Little Human Linens",img:"logos/little-human-linens.webp"},
+ {n:"Sven's Island",img:"logos/svens-island.webp"},
+ {n:"Meke Baby",img:"logos/meke-baby.webp"},
+ {n:"New You Collective",img:"logos/new-you-collective.webp"},
+ {n:"Huckleberry",img:"logos/huckleberry.webp"},
+ {n:"Unrefined Nutrients",img:"logos/unrefined-nutrients.webp"}
+];
+/* To show a real logo, save it as logos/name.webp and put the path in img, e.g. img:"logos/oodie.webp" */
+document.getElementById("lwall").innerHTML=LOGOS.map(l=>`<li>${l.img?`<img src="${esc(l.img)}" alt="${esc(l.n)}" loading="lazy">`:esc(l.n)}</li>`).join("");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io=new IntersectionObserver(es=>{for(const e of es){const vd=e.target;
+ if(e.isIntersecting&&!reduce){if(!vd.src)vd.src=vd.dataset.src;vd.play().catch(()=>{});}
+ else if(!vd.paused)vd.pause();}},{threshold:.4});
+const pio=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const vd=e.target;if(vd.dataset.poster&&!vd.getAttribute("poster"))vd.poster=vd.dataset.poster;pio.unobserve(vd);}}},{rootMargin:"900px 0px"});
+const phone=matchMedia("(max-width:600px)").matches||(navigator.connection&&navigator.connection.saveData);
+const watch=(root,still)=>root.querySelectorAll("video[data-src]").forEach(vd=>{pio.observe(vd);if(!still)io.observe(vd);});
+
+const reel=document.getElementById("reel");
+const TOP=["arepa","momcozy","the-y","alba","pharmacy-4-less"];
+reel.innerHTML=TOP.map(f=>V.findIndex(v=>v.f===f)).filter(i=>i>=0).map(i=>tile(V[i],i)).join("");watch(reel);
+const ft1=document.getElementById("ft1"),ft2=document.getElementById("ft2");
+const iy=V.findIndex(v=>v.f==="the-y"),ie=V.findIndex(v=>v.f==="equ");ft1.innerHTML=tile(V[iy],iy);ft2.innerHTML=tile(V[ie],ie);watch(ft1);watch(ft2);
+
+const cats=["All",...new Set(V.map(v=>v.cat))];
+const fil=document.getElementById("filters"),cnt=document.getElementById("count"),rail=document.getElementById("rail");
+const sv=document.getElementById("sv"),scr=document.querySelector(".screen");
+let cur="All",list=[],pos=0;
+const show=(k,autoplay)=>{if(!list.length)return;pos=(k+list.length)%list.length;const i=list[pos],v=V[i];
+ scr.classList.remove("live");sv.muted=true;sv.loop=true;sv.poster=`posters/${v.f}.webp`;sv.src=`previews/${v.f}.mp4`;
+ if(autoplay!==false&&!reduce)sv.play().catch(()=>{});
+ document.getElementById("spos").textContent=`${pos+1} of ${list.length}`;
+ document.getElementById("sbrand").textContent=v.brand;document.getElementById("shook").textContent=v.hook;
+ document.getElementById("schips").innerHTML=(v.tag?`<span class="t">${esc(v.tag)}</span>`:"")+[v.cat,...(v.also||[])].map(c=>`<span>${esc(c)}</span>`).join("");
+ rail.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===pos));
+ const a=rail.children[pos];if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});};
+const live=()=>{const v=V[list[pos]];scr.classList.add("live");sv.loop=false;sv.src=`videos/${v.f}.mp4`;sv.muted=false;sv.controls=true;sv.play().catch(()=>{});};
+sv.addEventListener("ended",()=>{if(scr.classList.contains("live")){sv.controls=false;show(pos+1);}});
+const draw=()=>{
+ list=V.map((v,i)=>i).filter(i=>{const v=V[i];return (cur==="All"&&!TOP.includes(v.f))||v.cat===cur||(v.also||[]).includes(cur);});
+ rail.innerHTML=list.map((i,j)=>`<button type="button" role="listitem" data-j="${j}" aria-label="${esc(V[i].brand)}: ${esc(V[i].hook)}"><img src="posters/${esc(V[i].f)}.webp" alt="" loading="lazy" width="112" height="199"><span>${esc(V[i].brand)}</span></button>`).join("");
+ fil.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ cnt.textContent=(cur==="All"?`${list.length} more videos, plus the 5 at the top. `:`${list.length} video${list.length===1?"":"s"}. `)+"Swipe or use the arrows to browse, tap for sound.";
+ sv.controls=false;show(0,started);
+};
+let started=false;
+new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){started=true;if(!scr.classList.contains("live")&&!reduce)sv.play().catch(()=>{});}else if(!sv.paused&&!scr.classList.contains("live"))sv.pause();}},{threshold:.35}).observe(scr);
+rail.addEventListener("click",e=>{const b=e.target.closest("button");if(b){sv.controls=false;show(+b.dataset.j);}});
+document.getElementById("sprev").addEventListener("click",()=>{sv.controls=false;show(pos-1);});
+document.getElementById("snext").addEventListener("click",()=>{sv.controls=false;show(pos+1);});
+document.getElementById("snext2").addEventListener("click",()=>{sv.controls=false;show(pos+1);});
+document.getElementById("ssnd").addEventListener("click",live);document.getElementById("splay").addEventListener("click",live);
+let tx=null;scr.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+scr.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){sv.controls=false;show(pos+(d<0?1:-1));}});
+fil.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;draw();});
+draw();
+
+const pl=document.getElementById("player"),pv=document.getElementById("pv"),pi=document.getElementById("pi");
+let last=null;
+const open=i=>{const v=V[i];last=document.activeElement;pv.src=`videos/${v.f}.mp4`;pv.poster=`posters/${v.f}.webp`;pi.textContent=`${v.brand} · ${v.cat}`;pl.classList.add("open");pv.muted=false;pv.play().catch(()=>{});document.getElementById("px").focus();};
+const close=()=>{pv.pause();pv.removeAttribute("src");pv.load();pl.classList.remove("open");if(last)last.focus();};
+document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)open(+t.dataset.i);});
+document.getElementById("px").addEventListener("click",close);
+pl.addEventListener("click",e=>{if(e.target===pl)close();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pl.classList.contains("open"))close();});
+
+const revs=[
+ ["Ahh, I absolutely love the video! Thank you so much for all the time, effort, and creativity you've put into bringing this together... I wanted to ask if you'd be interested in creating one more video for us at the same rate per video. We'd absolutely love to work with you on more content!","Crisha, Kosi"],
+ ["This is glorious!!! Absolutely zero changes from me. The video looks PHENOMENAL! Amanda has been an absolute dream to work with – super clear communication, quick turnaround and her content was perfect!","Katie, Temple and Webster"],
+ ["Hey Amanda!! Just wanted to let you know your ad officially went live on Friday arvo! You absolutely nailed it and we're so excited to have it out there!","Kaylee, The Aussie Pal"],
+ ["The brand really loved your video, they had no extra revision requests at all, so well done!","HelloFresh"],
+ ["She was a great communicator, responsive to feedback, and kept us updated throughout the process. She delivered her content quickly, making the collaboration smooth and efficient, and provided quality assets that met the brief.","Lily, Social Media Content Coordinator, The Oodie"],
+ ["Amanda was an absolute pleasure to work with. She was professional, turned her content around quickly, and delivered exactly what the brief required. Her content felt true to her own style while still fitting BAEBY perfectly.","Shinta, Founder, Baeby"],
+ ["The videos look great! Hook 1 is my favourite... I love that you've shown the products in different settings and explained the benefits so well","Michelle, Founder, Young Wonderer"],
+ ["We loved how natural the content felt and how seamlessly the product integrated into your storytelling.","Patricia, Bhumi"],
+ ["Working with Amanda was such a smooth experience. She was fast, communicative, easy to work with and delivered amazing content that aligned perfectly with our brand.","Maya, Brand Manager, Fuzzy Friends"],
+ ["We felt aligned from the start, and that came through in the content she created - authentic, relatable, and perfectly suited to our audience.","Aaron & Rach, Founders, New You Collective"],
+ ["Amanda is amazing to work with! She was very responsive and organized throughout our collaboration. Her professionalism and the quality of her content made the entire process seamless.","Judy, Huckleberry"],
+ ["We love working with Amanda — her energy is infectious and her content always hits the mark. She brings real enthusiasm to every post and has a great instinct for staying on-brand while making it her own. A total legend.","Team Nutrition"],
+ ["She’s a clear communicator, delivered content in a timely manner, understood the brief well, and was great at taking on feedback with quick turnarounds.","Jin-Teen, Gaia Skin Naturals"],
+ ["Thanks Amanda for the fast turnaround of creating content for my TV tray table. I love that you were able to capture the benefits of the table in the video!","Linh, Bamboo Homebody"],
+ ["This video is amazing! We needed a promotional video with sound and you did it.","NOA Matcha"],
+ ["Love how it turned out and appreciate the detail and effort you put into bringing our brief to life ✨","Hayli, Crumble"],
+ ["Amanda was an absolute pleasure to work with - she delivered content prompty and met the brief. I'd definitely recommend working with her!","Nicola, Founder, Unrefined Nutrients"],
+ ["Hi darling, you’ve made such a perfect video!","Teresa, Veyes Beauty"]
+];
+
+const rv=document.getElementById("revs");
+rv.innerHTML=revs.map(r=>`<figure><blockquote>“${esc(r[0])}”</blockquote><figcaption>${esc(r[1])}</figcaption></figure>`).join("");
+const step=d=>{const f=rv.querySelector("figure");rv.scrollBy({left:d*(f?f.offsetWidth+32:300),behavior:"smooth"});};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+rv.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+
+const msg=document.getElementById("copied");
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("connectwithamndalam@gmail.com");msg.textContent="Email copied. Paste it into your email app.";}catch(e){msg.textContent="Select the email above to copy it";}});
+}
+</script>
+</body>
+</html>
