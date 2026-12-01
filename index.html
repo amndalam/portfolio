@@ -430,7 +430,7 @@ const phone=matchMedia("(max-width:600px)").matches||(navigator.connection&&navi
 const watch=(root,still)=>root.querySelectorAll("video[data-src]").forEach(vd=>{pio.observe(vd);if(!still)io.observe(vd);});
 
 const reel=document.getElementById("reel");
-const TOP=["the-y","arepa","momcozy","pond","pharmacy-4-less"];
+const TOP=["the-y","arepa","momcozy","kosi","pharmacy-4-less"];
 reel.innerHTML=TOP.map(f=>V.findIndex(v=>v.f===f)).filter(i=>i>=0).map(i=>tile(V[i],i)).join("");watch(reel);
 const ft1=document.getElementById("ft1"),ft2=document.getElementById("ft2");
 const iy=V.findIndex(v=>v.f==="the-y"),ie=V.findIndex(v=>v.f==="equ");ft1.innerHTML=tile(V[iy],iy);ft2.innerHTML=tile(V[ie],ie);watch(ft1);watch(ft2);
