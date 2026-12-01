@@ -140,11 +140,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .vs{list-style:none;margin:0;padding:0;position:relative}.vs::before{content:"";position:absolute;left:21px;top:8px;bottom:30px;width:2px;background:var(--line)}
 .vs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:0 0 26px;position:relative}.vs .n{width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font:400 22px "Instrument Serif",serif;position:relative}.vs h3{font-size:26px;margin-bottom:4px}.vs p{margin:0}
 /* reviews (slow moving) */
-.marqw{overflow-x:auto;margin-top:28px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.marqw::-webkit-scrollbar{display:none}.rvctl{display:flex;gap:8px;align-items:center}.rvctl .btn{min-height:44px;min-width:44px;padding:0 14px}
-.marq{display:flex;align-items:flex-start;gap:18px;width:max-content;padding-left:22px}
+.marqw{overflow-x:auto;scroll-snap-type:x proximity;margin-top:28px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.marqw::-webkit-scrollbar{display:none}.rvctl{display:flex;gap:8px;align-items:center}.rvctl .btn{min-height:44px;min-width:44px;padding:0 14px}
+.marq{display:flex;align-items:flex-start;gap:18px;width:max-content;padding:0 22px}.mc{scroll-snap-align:start;scroll-margin-left:22px}.rvctl .btn:disabled{opacity:.35;cursor:default}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mc{width:340px;flex:none;margin:0;background:var(--bg);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.mc img{height:30px;width:auto;max-width:140px;object-fit:contain;object-position:left}.mc blockquote{margin:0;font:400 20px/1.35 "Instrument Serif",serif}.mc figcaption{font-size:13.5px;color:var(--soft)}
+.mc .lgt{font:600 15px/30px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--ink);height:30px}.mc img{height:30px;width:auto;max-width:140px;object-fit:contain;object-position:left}.mc blockquote{margin:0;font:400 20px/1.35 "Instrument Serif",serif}.mc figcaption{font-size:13.5px;color:var(--soft)}
 @media(max-width:860px){.a-grid,.e-wrap{grid-template-columns:1fr}.e-side{position:static}}
 @media(max-width:560px){.a-hero{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;padding:16px}.a-hero li{font-size:14.5px}.a-small{grid-template-columns:1fr}.mc{width:280px}}
 
@@ -338,7 +338,7 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
 
 <section class="sec band-sage" id="reviews">
  <div class="wrap head"><div><h2>What brands are saying</h2><p class="soft" style="margin-top:8px"><span id="rvn">23</span> reviews from brands I&#39;ve worked with. Swipe, scroll or use the arrows.</p></div>
-  <div class="rvctl"><button type="button" class="btn ghost" id="rvprev" aria-label="Previous review">&#8592;</button><button type="button" class="btn ghost" id="rvpause" aria-pressed="false">Pause</button><button type="button" class="btn ghost" id="rvnext" aria-label="Next review">&#8594;</button></div></div>
+  <div class="rvctl"><button type="button" class="btn ghost" id="rvprev" aria-label="Previous review">&#8592;</button><button type="button" class="btn ghost" id="rvnext" aria-label="Next review">&#8594;</button></div></div>
  <div class="marqw" id="marqw"><div class="marq" id="revs" aria-label="Brand reviews"></div></div>
 </section>
 
@@ -486,26 +486,18 @@ const revs=[
  ["Hi darling, you’ve made such a perfect video!","Teresa, Veyes Beauty"]
 ];
 
-const LOGO=[["Momcozy","momcozy.webp"],["Ārepa","arepa.png"],["Nuby","nuby.webp"],["Angel","angel-delivery.png"],["Kosi","kosi.webp"],["Temple","temple-and-webster.webp"],["Aussie Pal","aussie-pal.png"],["HelloFresh","hellofresh.webp"],["Oodie","the-oodie.webp"],["BAEBY","baeby.webp"],["Baeby","baeby.webp"],["Young Wonderer","young-wonderer.webp"],["Bhumi","bhumi.webp"],["Fuzzy","fuzzy-friends.webp"],["New You","new-you-collective.webp"],["Huckleberry","huckleberry.webp"],["Team Nutrition","team-nutrition.png"],["Gaia","gaia.webp"],["Bamboo","bamboo-homebody.png"],["NOA","noa-matcha.png"],["Crumble","crumble.png"],["Unrefined","unrefined-nutrients.webp"],["Veyes","veyes.png"]];
-const lg=n=>{const m=LOGO.find(([k])=>n.includes(k));return m?`<img src="logos/${m[1]}" alt="" loading="lazy">`:"";};
+const LOGO=[["Momcozy","momcozy.webp"],["Ārepa","arepa.webp"],["Nuby","nuby.webp"],["Angel","angel-delivery.webp"],["Kosi","kosi.webp"],["Temple","temple-and-webster.webp"],["Aussie Pal","aussie-pal.webp"],["HelloFresh","hellofresh.webp"],["Oodie","the-oodie.webp"],["BAEBY","baeby.webp"],["Baeby","baeby.webp"],["Young Wonderer","young-wonderer.webp"],["Bhumi","bhumi.webp"],["Fuzzy","fuzzy-friends.webp"],["New You","new-you-collective.webp"],["Huckleberry","huckleberry.webp"],["Team Nutrition","team-nutrition.webp"],["Gaia","gaia.webp"],["Bamboo","bamboo-homebody.webp"],["NOA","noa-matcha.webp"],["Crumble","crumble.webp"],["Unrefined","unrefined-nutrients.webp"],["Veyes","veyes.webp"]];
+const lg=n=>{const m=LOGO.find(([k])=>n.includes(k));if(m)return `<img src="logos/${m[1]}" alt="" loading="lazy">`;const t=n.includes("The Y")?"The Y ELC":"";return t?`<span class="lgt">${t}</span>`:"";};
 const rv=document.getElementById("revs"),rvc=revs.map(r=>`<figure class="mc">${lg(r[1])}<blockquote>“${esc(r[0])}”</blockquote><figcaption>${esc(r[1])}</figcaption></figure>`).join("");
-rv.innerHTML=rvc+rvc.replace(/<figure class="mc">/g,'<figure class="mc" aria-hidden="true">');
-document.getElementById("rvn").textContent=revs.length;const mw=document.getElementById("marqw"),pb=document.getElementById("rvpause");
-let rvStop=matchMedia("(prefers-reduced-motion:reduce)").matches,rvHold=0,rvHover=false,rvAcc=0;
-const setP=v=>{rvStop=v;pb.setAttribute("aria-pressed",v);pb.textContent=v?"Play":"Pause";};setP(rvStop);
-const hold=ms=>{rvHold=performance.now()+ms;};
-pb.addEventListener("click",()=>setP(!rvStop));
+rv.innerHTML=rvc;
+document.getElementById("rvn").textContent=revs.length;const mw=document.getElementById("marqw");
 const stepW=()=>{const c=rv.querySelector(".mc");return c?c.offsetWidth+18:340;};
-const half=()=>rv.scrollWidth/2;
-const wrap=()=>{const h=half();if(mw.scrollLeft>=h)mw.scrollLeft-=h;else if(mw.scrollLeft<=0)mw.scrollLeft+=h;};
-document.getElementById("rvnext").addEventListener("click",()=>{hold(8000);const sw=stepW();if(mw.scrollLeft+sw>=half())mw.scrollLeft-=half();mw.scrollTo({left:(Math.floor(mw.scrollLeft/sw+.05)+1)*sw,behavior:"smooth"});});
-document.getElementById("rvprev").addEventListener("click",()=>{hold(8000);const sw=stepW();if(mw.scrollLeft-sw<=0)mw.scrollLeft+=half();mw.scrollTo({left:(Math.ceil(mw.scrollLeft/sw-.05)-1)*sw,behavior:"smooth"});});
-mw.addEventListener("mouseenter",()=>rvHover=true);mw.addEventListener("mouseleave",()=>rvHover=false);
-["pointerdown","wheel","touchstart","keydown"].forEach(ev=>mw.addEventListener(ev,()=>hold(6000),{passive:true}));
-mw.tabIndex=0;mw.addEventListener("keydown",e=>{if(e.key==="ArrowRight")document.getElementById("rvnext").click();if(e.key==="ArrowLeft")document.getElementById("rvprev").click();});
-let rvVis=false;new IntersectionObserver(es=>{rvVis=es[0].isIntersecting;}).observe(mw);
-const tick=t=>{if(rvVis&&!rvStop&&!rvHover&&t>rvHold){rvAcc+=0.35;if(rvAcc>=1){const n=Math.floor(rvAcc);rvAcc-=n;mw.scrollLeft+=n;wrap();}}requestAnimationFrame(tick);};
-requestAnimationFrame(tick);
+const rvGo=d=>{const sw=stepW(),i=Math.round(mw.scrollLeft/sw)+d,max=mw.scrollWidth-mw.clientWidth;mw.scrollTo({left:Math.max(0,Math.min(max,i*sw)),behavior:"smooth"});};
+document.getElementById("rvnext").addEventListener("click",()=>rvGo(1));
+document.getElementById("rvprev").addEventListener("click",()=>rvGo(-1));
+mw.tabIndex=0;mw.addEventListener("keydown",e=>{if(e.key==="ArrowRight")rvGo(1);if(e.key==="ArrowLeft")rvGo(-1);});
+const rvBtns=()=>{const max=mw.scrollWidth-mw.clientWidth-2;document.getElementById("rvprev").disabled=mw.scrollLeft<=2;document.getElementById("rvnext").disabled=mw.scrollLeft>=max;};
+mw.addEventListener("scroll",rvBtns,{passive:true});rvBtns();
 const hv=document.querySelector(".a-vid"),hvv=hv.querySelector("video");
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!hvv.src)hvv.src=hvv.dataset.src;hvv.play().catch(()=>{});}else hvv.pause();}),{threshold:.4}).observe(hv);
 hv.addEventListener("click",()=>{hvv.pause();open(V.findIndex(v=>v.f===hv.dataset.hv));});
