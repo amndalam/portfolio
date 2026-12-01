@@ -431,7 +431,7 @@ const phone=matchMedia("(max-width:600px)").matches||(navigator.connection&&navi
 const watch=(root,still)=>root.querySelectorAll("video[data-src]").forEach(vd=>{pio.observe(vd);if(!still)io.observe(vd);});
 
 const reel=document.getElementById("reel");
-const TOP=["arepa","momcozy","the-y","alba","pharmacy-4-less"];
+const TOP=["the-y","arepa","momcozy","alba","pharmacy-4-less"];
 reel.innerHTML=TOP.map(f=>V.findIndex(v=>v.f===f)).filter(i=>i>=0).map(i=>tile(V[i],i)).join("");watch(reel);
 const ft1=document.getElementById("ft1"),ft2=document.getElementById("ft2");
 const iy=V.findIndex(v=>v.f==="the-y"),ie=V.findIndex(v=>v.f==="equ");ft1.innerHTML=tile(V[iy],iy);ft2.innerHTML=tile(V[ie],ie);watch(ft1);watch(ft2);
@@ -462,9 +462,9 @@ pl.addEventListener("click",e=>{if(e.target===pl)close();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pl.classList.contains("open"))close();});
 
 const revs=[
+ ["The Y team loved your videos and you’re all approved. Jane mentioned that you and your bub were a pleasure to have on site.","Ori, Sticki Creators, for The Y ELC"],
  ["It’s been a pleasure working with you, and we’d be delighted to explore more opportunities together in the future. Thank you again for all the effort you put into the Reel!","Zoe, Momcozy AU"],
  ["These are perfect!","Amy Robinson, Marketing & Creative Manager, Ārepa"],
- ["The Y team loved your videos and you’re all approved. Jane mentioned that you and your bub were a pleasure to have on site.","Ori, Sticki Creators, for The Y ELC"],
  ["Good news, your content has been approved as is!","Nicola, Envision Agency, for Nuby Australia"],
  ["We love what you have put together 🫶","Annabelle, Angel Delivery"],
  ["Ahh, I absolutely love the video! Thank you so much for all the time, effort, and creativity you've put into bringing this together... I wanted to ask if you'd be interested in creating one more video for us at the same rate per video. We'd absolutely love to work with you on more content!","Crisha, Kosi"],
