@@ -366,7 +366,7 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
 const V=[
  {f:"arepa",brand:"Arepa",hook:"Gut health that doesn't taste like grass",cat:"Wellness",also:["Recipe"],tag:"Client favourite"},
  {f:"momcozy",brand:"Momcozy",hook:"The baby buy I'd rebuy",cat:"Parenting",tag:"Black Friday"},
- {f:"the-y",brand:"The Y ELC",hook:"Why we chose our early learning centre",cat:"Parenting",also:["In-person"],tag:"Agency campaign"},
+ {f:"the-y",brand:"The Y",hook:"Why we chose our early learning centre",cat:"Parenting",also:["In-person"],tag:"Agency campaign"},
  {f:"baeby",brand:"Baeby",hook:"Two kids with eczema means simple skincare",cat:"Body care",tag:""},
  {f:"fuzzy-friends",brand:"Fuzzy Friends",hook:"The wipes I actually reach for",cat:"Parenting",tag:""},
  {f:"kosi",brand:"Kosi",hook:"The gift that's actually useful",cat:"Home",tag:"Re-booked"},
@@ -462,7 +462,7 @@ pl.addEventListener("click",e=>{if(e.target===pl)close();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pl.classList.contains("open"))close();});
 
 const revs=[
- ["The Y team loved your videos and you’re all approved. Jane mentioned that you and your bub were a pleasure to have on site.","Ori, Sticki Creators, for The Y ELC"],
+ ["The Y team loved your videos and you’re all approved. Jane mentioned that you and your bub were a pleasure to have on site.","Ori, Sticki Creators, for The Y"],
  ["It’s been a pleasure working with you, and we’d be delighted to explore more opportunities together in the future. Thank you again for all the effort you put into the Reel!","Zoe, Momcozy AU"],
  ["These are perfect!","Amy Robinson, Marketing & Creative Manager, Ārepa"],
  ["Good news, your content has been approved as is!","Nicola, Envision Agency, for Nuby Australia"],
@@ -488,7 +488,7 @@ const revs=[
 ];
 
 const LOGO=[["Momcozy","momcozy.webp"],["Ārepa","arepa.webp"],["Nuby","nuby.webp"],["Angel","angel-delivery.webp"],["Kosi","kosi.webp"],["Temple","temple-and-webster.webp"],["Aussie Pal","aussie-pal.webp"],["HelloFresh","hellofresh.webp"],["Oodie","the-oodie.webp"],["BAEBY","baeby.webp"],["Baeby","baeby.webp"],["Young Wonderer","young-wonderer.webp"],["Bhumi","bhumi.webp"],["Fuzzy","fuzzy-friends.webp"],["New You","new-you-collective.webp"],["Huckleberry","huckleberry.webp"],["Team Nutrition","team-nutrition.webp"],["Gaia","gaia.webp"],["Bamboo","bamboo-homebody.webp"],["NOA","noa-matcha.webp"],["Crumble","crumble.webp"],["Unrefined","unrefined-nutrients.webp"],["Veyes","veyes.webp"]];
-const lg=n=>{const m=LOGO.find(([k])=>n.includes(k));if(m)return `<img src="logos/${m[1]}" alt="" loading="lazy">`;const t=n.includes("The Y")?"The Y ELC":"";return t?`<span class="lgt">${t}</span>`:"";};
+const lg=n=>{const m=LOGO.find(([k])=>n.includes(k));if(m)return `<img src="logos/${m[1]}" alt="" loading="lazy">`;const t=n.includes("The Y")?"The Y":"";return t?`<span class="lgt">${t}</span>`:"";};
 const rv=document.getElementById("revs"),rvc=revs.map(r=>`<figure class="mc">${lg(r[1])}<blockquote>“${esc(r[0])}”</blockquote><figcaption>${esc(r[1])}</figcaption></figure>`).join("");
 rv.innerHTML=rvc;
 document.getElementById("rvn").textContent=revs.length;const mw=document.getElementById("marqw");
