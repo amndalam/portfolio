@@ -93,6 +93,30 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .filters button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 .rows{display:flex;flex-direction:column;gap:34px;margin-top:22px}
 .row .rh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.row h3{font:400 30px/1 "Instrument Serif",serif;margin:0}.row .rh span{font-size:13px;color:var(--soft)}
+/* magazine rack */
+.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:960px;margin:28px 0 0}
+.cov{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--c);box-shadow:0 18px 34px -18px rgba(20,12,50,.55),inset 6px 0 0 rgba(0,0,0,.12);text-align:left;transition:transform .25s}
+.cov:hover,.cov:focus-visible{transform:translateY(-6px) rotate(-1deg)}
+.cov img{position:absolute;left:0;right:0;bottom:0;top:38%;width:100%;height:62%;object-fit:cover;object-position:center 35%}
+.cov::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent 45%,rgba(0,0,0,.7))}
+.cov .m{position:absolute;z-index:1;top:24px;left:12px;right:12px;color:#fff;font:italic 400 clamp(24px,2.4vw,29px)/.95 "Instrument Serif",serif}
+.cov .iss{position:absolute;z-index:1;top:9px;left:12px;font-size:9.5px;letter-spacing:1.5px;color:#fff;opacity:.8}
+.cov .lines{position:absolute;z-index:1;left:12px;right:12px;bottom:12px;color:#fff;font-size:12.5px;line-height:1.35}.cov .lines b{display:block;font:400 17px/1.1 "Instrument Serif",serif}
+.reader{position:fixed;inset:0;z-index:40;background:var(--rc,#2a1a5e);display:flex;flex-direction:column;color:#fff}
+.reader[hidden]{display:none}
+.rtop{display:flex;align-items:center;gap:12px;padding:12px 16px}.rtop b{font:italic 400 28px/1 "Instrument Serif",serif;flex:1}.rtop .tiny{opacity:.8;font-size:13px}
+.x2{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#2a1a5e;font-size:22px;cursor:pointer}
+.pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;padding:6px clamp(16px,5vw,80px) 10px;max-height:100%}
+.pg .vid{position:relative;height:min(68vh,640px);aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.pg .vid video,.pg .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg .snd{position:absolute;left:10px;bottom:10px;z-index:1;background:rgba(255,255,255,.92);color:#2a1a5e;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.pg .kick{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+.pg h3{font:italic 400 clamp(32px,5vw,58px)/1 "Instrument Serif",serif;margin:10px 0 14px}
+.pg blockquote{margin:0 0 8px;padding-left:16px;border-left:3px solid rgba(255,255,255,.5);font:italic 400 clamp(18px,2.2vw,24px)/1.3 "Instrument Serif",serif}
+.pg .by{font-size:14px;opacity:.8;color:#fff}
+.rnav{display:flex;justify-content:center;gap:10px;padding:8px 0 16px}.rnav .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+@media(max-width:700px){.rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cov .m{font-size:21px}.pg{grid-template-columns:1fr;align-content:start;gap:12px;overflow-y:auto}.pg .vid{height:min(52vh,460px);justify-self:center}.pg h3{margin:6px 0 8px}}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .card{flex:0 0 200px;scroll-snap-align:start;aspect-ratio:9/16;position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--tile);cursor:pointer;color:#fff;text-align:left;font:inherit}
 .card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -220,9 +244,14 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
 <section class="sec" id="work"><div class="wrap">
  <div class="head">
   <h2>Content that sounds like a friend's recommendation</h2>
-  <p class="soft" style="margin:8px 0 0">Find your niche and swipe across. Tap any video to watch it with sound.</p>
+  <p class="soft" style="margin:8px 0 0">My work, sorted into magazines by niche. Tap a cover to flip through the videos inside.</p>
  </div>
- <div class="rows" id="rows"></div>
+ <div class="rack" id="rack"></div>
+ <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Magazine" hidden>
+  <div class="rtop"><b id="rtitle"></b><span id="rpage" class="tiny"></span><button type="button" class="x2" id="rclose" aria-label="Close magazine">&#215;</button></div>
+  <div class="pages" id="pages"></div>
+  <div class="rnav"><button type="button" class="btn ghost" id="rprev" aria-label="Previous page">&#8592;</button><button type="button" class="btn ghost" id="rnext" aria-label="Next page">&#8594;</button></div>
+ </div>
 </div></section>
 
 <section class="feature sec"><div class="wrap">
@@ -371,14 +400,21 @@ reel.innerHTML=TOP.map(f=>V.findIndex(v=>v.f===f)).filter(i=>i>=0).map(i=>tile(V
 const ft1=document.getElementById("ft1"),ft2=document.getElementById("ft2");
 const iy=V.findIndex(v=>v.f==="the-y"),ie=V.findIndex(v=>v.f==="equ");ft1.innerHTML=tile(V[iy],iy);ft2.innerHTML=tile(V[ie],ie);watch(ft1);watch(ft2);
 
-const cats=["All",...new Set(V.map(v=>v.cat))];
-const ORDER=["Parenting","Wellness","Home","Body care","Recipe","In-person","Tech and apps"];
-const rest=V.map((v,i)=>i).filter(i=>!TOP.includes(V[i].f));
-const groups=ORDER.map(c=>[c,rest.filter(i=>V[i].cat===c)]).filter(([c,l])=>l.length);
-const hov=matchMedia("(hover:hover) and (pointer:fine)").matches;
-document.getElementById("rows").innerHTML=groups.map(([c,l])=>`<div class="row"><div class="rh"><h3>${esc(c)}</h3><span>${l.length} video${l.length===1?"":"s"}</span></div><div class="strip" role="list">${l.map(i=>`<button type="button" class="card" role="listitem" data-i="${i}" aria-label="Play ${esc(V[i].brand)} video with sound"><img src="posters/${esc(V[i].f)}.webp" alt="" loading="lazy" width="200" height="356">${hov?`<video muted loop playsinline preload="none" data-src="previews/${esc(V[i].f)}.mp4"></video>`:""}${V[i].tag?`<span class="tag">${esc(V[i].tag)}</span>`:""}<span class="cap"><b>${esc(V[i].brand)}</b>${esc(V[i].hook)}</span></button>`).join("")}</div></div>`).join("");
-document.getElementById("rows").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.i);});
-if(hov)document.querySelectorAll("#rows .card").forEach(c=>{const vd=c.querySelector("video");c.addEventListener("mouseenter",()=>{if(!vd.src)vd.src=vd.dataset.src;vd.play().catch(()=>{});c.classList.add("on");});c.addEventListener("mouseleave",()=>{vd.pause();c.classList.remove("on");});});
+const Q={"temple-and-webster":["Absolutely zero changes from me. The video looks phenomenal!","Katie, Temple & Webster"],"kosi":["I absolutely love the video! Would you create one more for us?","Crisha, Kosi"],"baeby":["Her content felt true to her own style while still fitting BAEBY perfectly.","Shinta, Founder, Baeby"],"young-wonderer":["Hook 1 is my favourite. I love that you've shown the products in different settings.","Michelle, Founder, Young Wonderer"],"bhumi":["We loved how natural the content felt.","Patricia, Bhumi"],"fuzzy-friends":["Fast, communicative, and amazing content that aligned perfectly with our brand.","Maya, Brand Manager, Fuzzy Friends"],"hellofresh":["The brand really loved your video, they had no extra revision requests at all.","HelloFresh"],"oodie":["She delivered her content quickly and provided quality assets that met the brief.","Lily, The Oodie"],"gaia":["Great at taking on feedback with quick turnarounds.","Jin-Teen, Gaia Skin Naturals"]};
+const MAGS=[{t:"Home & Living",c:"#5b4a8a",cats:["Home"],cv:"temple-and-webster",not:["pigeon"]},{t:"Little Ones",c:"#2a1a5e",cats:["Parenting"],cv:"young-wonderer"},{t:"Skin & Wellbeing",c:"#1C4026",cats:["Body care","Wellness","Tech and apps","In-person"],cv:"baeby",not:["souper-goodness"]},{t:"The Kitchen",c:"#3d5a45",cats:["Recipe"],extra:["souper-goodness"],cv:"hellofresh"}]
+ .map((m,n)=>({...m,n:n+1,items:V.map((v,i)=>i).filter(i=>!TOP.includes(V[i].f)&&!(m.not||[]).includes(V[i].f)&&(m.cats.includes(V[i].cat)||(m.extra||[]).includes(V[i].f)))}));
+document.getElementById("rack").innerHTML=MAGS.map((m,k)=>`<button class="cov" type="button" data-mg="${k}" style="--c:${m.c}" aria-label="Open ${esc(m.t)}, ${m.items.length} videos"><img src="posters/${esc(m.cv)}.webp" alt="" loading="lazy"><span class="m">${esc(m.t)}</span><span class="iss">ISSUE 0${m.n}</span><span class="lines"><b>${m.items.length} videos inside</b>${m.items.slice(0,3).map(i=>esc(V[i].brand)).join(" · ")}</span></button>`).join("");
+const rd=document.getElementById("reader"),pgs=document.getElementById("pages");let cur=null,ri=0,rlast=null;
+const rio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting&&e.intersectionRatio>.6){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});ri=+e.target.dataset.p;document.getElementById("rpage").textContent=`Page ${ri+1} of ${cur.items.length}`;}else v.pause();}),{root:pgs,threshold:[0,.6]});
+const openMag=k=>{cur=MAGS[k];ri=0;rlast=document.activeElement;rd.style.setProperty("--rc",cur.c);document.getElementById("rtitle").textContent=cur.t;
+ pgs.innerHTML=cur.items.map((i,p)=>{const v=V[i],q=Q[v.f];return `<article class="pg" data-p="${p}"><button class="vid" type="button" data-vi="${i}" aria-label="Play ${esc(v.brand)} with sound"><img src="posters/${esc(v.f)}.webp" alt=""><video muted loop playsinline preload="none" data-src="previews/${esc(v.f)}.mp4"></video><span class="snd">&#9654; Sound on</span></button><div><div class="kick">${esc(cur.t)} · ${esc(v.brand)}${v.tag?" · "+esc(v.tag):""}</div><h3>${esc(v.hook)}</h3>${q?`<blockquote>“${esc(q[0])}”</blockquote><div class="by">${esc(q[1])}</div>`:""}<p style="margin-top:18px"><button type="button" class="btn" data-vi="${i}" style="background:#fff;color:#2a1a5e">&#9654; Watch with sound</button></p></div></article>`;}).join("");
+ rd.hidden=false;document.body.style.overflow="hidden";pgs.scrollLeft=0;[...pgs.children].forEach(x=>rio.observe(x));document.getElementById("rclose").focus();};
+const closeMag=()=>{[...pgs.children].forEach(x=>{rio.unobserve(x);x.querySelector("video").pause();});rd.hidden=true;document.body.style.overflow="";if(rlast)rlast.focus();};
+const goPg=dd=>{const n=Math.max(0,Math.min(cur.items.length-1,ri+dd));pgs.children[n].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});};
+document.getElementById("rack").addEventListener("click",e=>{const b=e.target.closest("[data-mg]");if(b)openMag(+b.dataset.mg);});
+pgs.addEventListener("click",e=>{const b=e.target.closest("[data-vi]");if(b){pgs.querySelectorAll("video").forEach(v=>v.pause());open(+b.dataset.vi);}});
+document.getElementById("rclose").onclick=closeMag;document.getElementById("rprev").onclick=()=>goPg(-1);document.getElementById("rnext").onclick=()=>goPg(1);
+document.addEventListener("keydown",e=>{if(rd.hidden||document.getElementById("player").classList.contains("open"))return;if(e.key==="Escape")closeMag();if(e.key==="ArrowRight")goPg(1);if(e.key==="ArrowLeft")goPg(-1);},true);
 
 const pl=document.getElementById("player"),pv=document.getElementById("pv"),pi=document.getElementById("pi");
 let last=null;
