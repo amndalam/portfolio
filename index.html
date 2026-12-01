@@ -68,7 +68,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .tile .snd svg{width:18px;height:18px;stroke:#2a1a5e}
 .tile .tag{position:absolute;z-index:1;top:12px;left:12px;font-size:12px;font-weight:600;background:var(--acc);color:#2a1a5e;border-radius:99px;padding:3px 10px}
 
-.reel{max-width:1340px;margin:0 auto;padding:24px max(4vw,16px) 56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.reel{max-width:1340px;margin:0 auto;padding:24px max(4vw,16px) 56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .reel .tile{aspect-ratio:9/16}
 
 .stats{border-block:1px solid var(--line)}
@@ -229,10 +229,10 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
 .player .x{position:absolute;top:-8px;right:-56px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#2a1a5e;font-size:22px;cursor:pointer}
 @media(max-width:700px){.player .x{right:8px;top:8px}.player .info{bottom:auto;top:-34px}}
 
-@media(max-width:1000px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.why .wrap{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.feature .wrap{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
+@media(max-width:1000px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.reel .tile:nth-child(n+4){display:none}.why .wrap{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.feature .wrap{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
 @media(max-width:600px){
  .wrap{padding-inline:22px}nav .wrap{gap:10px;row-gap:0;min-height:58px}nav ul{display:flex;order:3;width:100%;margin:0 -4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 8px;gap:2px}nav ul::-webkit-scrollbar{display:none}nav li{flex:0 0 auto}nav li a{padding:7px 9px;font-size:13.5px;white-space:nowrap}html{scroll-padding-top:110px}nav li a.sb,nav li a[aria-current]{background:var(--bg2);font-weight:600}nav .btn{min-height:38px;padding:0 14px;font-size:14px;margin-left:auto}.logo{font-size:24px}
- .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}.reel .tile{flex:0 0 56%;scroll-snap-align:start}.reel .tile .tag{font-size:11px}
+ .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}.reel .tile,.reel .tile:nth-child(n+4){display:block;flex:0 0 56%;scroll-snap-align:start}.reel .tile .tag{font-size:11px}
  .stats .wrap{grid-template-columns:1fr 1fr}
  .why .wrap,.steps{grid-template-columns:1fr}
  .offer{grid-template-columns:1fr}
@@ -430,7 +430,7 @@ const phone=matchMedia("(max-width:600px)").matches||(navigator.connection&&navi
 const watch=(root,still)=>root.querySelectorAll("video[data-src]").forEach(vd=>{pio.observe(vd);if(!still)io.observe(vd);});
 
 const reel=document.getElementById("reel");
-const TOP=["the-y","temple-and-webster","momcozy","kosi","pharmacy-4-less","arepa"];
+const TOP=["the-y","temple-and-webster","momcozy","kosi","arepa"];
 reel.innerHTML=TOP.map(f=>V.findIndex(v=>v.f===f)).filter(i=>i>=0).map(i=>tile(V[i],i)).join("");watch(reel);
 const ft1=document.getElementById("ft1"),ft2=document.getElementById("ft2");
 const iy=V.findIndex(v=>v.f==="the-y"),ie=V.findIndex(v=>v.f==="equ");ft1.innerHTML=tile(V[iy],iy);ft2.innerHTML=tile(V[ie],ie);watch(ft1);watch(ft2);
