@@ -237,7 +237,7 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
  .why .wrap,.steps{grid-template-columns:1fr}
  .offer{grid-template-columns:1fr}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
- .feature .wrap{grid-template-columns:1fr}.feature .tile{max-width:280px}
+ .feature .wrap{grid-template-columns:1fr}.feature .wrap>div{text-align:center}.feature .tile{margin-inline:auto}.feature .mix{justify-content:center}.feature .tile{max-width:280px}
  .tile .t{font-size:17px}
 }
 </style>
@@ -487,7 +487,7 @@ const revs=[
  ["Hi darling, you’ve made such a perfect video!","Teresa, Veyes Beauty"]
 ];
 
-const LOGO=[["Momcozy","momcozy.webp"],["Ārepa","arepa.webp"],["Nuby","nuby.webp"],["Angel","angel-delivery.webp"],["Kosi","kosi.webp"],["Temple","temple-and-webster.webp"],["Aussie Pal","aussie-pal.webp"],["HelloFresh","hellofresh.webp"],["Oodie","the-oodie.webp"],["BAEBY","baeby.webp"],["Baeby","baeby.webp"],["Young Wonderer","young-wonderer.webp"],["Bhumi","bhumi.webp"],["Fuzzy","fuzzy-friends.webp"],["New You","new-you-collective.webp"],["Huckleberry","huckleberry.webp"],["Team Nutrition","team-nutrition.webp"],["Gaia","gaia.webp"],["Bamboo","bamboo-homebody.webp"],["NOA","noa-matcha.webp"],["Crumble","crumble.webp"],["Unrefined","unrefined-nutrients.webp"],["Veyes","veyes.webp"]];
+const LOGO=[["The Y","the-y.svg"],["Momcozy","momcozy.webp"],["Ārepa","arepa.webp"],["Nuby","nuby.webp"],["Angel","angel-delivery.webp"],["Kosi","kosi.webp"],["Temple","temple-and-webster.webp"],["Aussie Pal","aussie-pal.webp"],["HelloFresh","hellofresh.webp"],["Oodie","the-oodie.webp"],["BAEBY","baeby.webp"],["Baeby","baeby.webp"],["Young Wonderer","young-wonderer.webp"],["Bhumi","bhumi.webp"],["Fuzzy","fuzzy-friends.webp"],["New You","new-you-collective.webp"],["Huckleberry","huckleberry.webp"],["Team Nutrition","team-nutrition.webp"],["Gaia","gaia.webp"],["Bamboo","bamboo-homebody.webp"],["NOA","noa-matcha.webp"],["Crumble","crumble.webp"],["Unrefined","unrefined-nutrients.webp"],["Veyes","veyes.webp"]];
 const lg=n=>{const m=LOGO.find(([k])=>n.includes(k));if(m)return `<img src="logos/${m[1]}" alt="" loading="lazy">`;const t=n.includes("The Y")?"The Y":"";return t?`<span class="lgt">${t}</span>`:"";};
 const rv=document.getElementById("revs"),rvc=revs.map(r=>`<figure class="mc">${lg(r[1])}<blockquote>“${esc(r[0])}”</blockquote><figcaption>${esc(r[1])}</figcaption></figure>`).join("");
 rv.innerHTML=rvc;
