@@ -109,8 +109,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .reader[hidden]{display:none}
 .rtop{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}.rtop b{font:italic 400 30px/1 "Instrument Serif",serif;flex:1}.rtop .tiny{color:var(--soft);font-size:13px}
 .x2{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:var(--bg);font-size:22px;cursor:pointer}
-.pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pages::-webkit-scrollbar{display:none}
-.pg{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,4vw,64px);align-items:center;padding:14px clamp(16px,6vw,96px);max-height:100%}
+.pages{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}.pages::-webkit-scrollbar{display:none}
+.pg{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,4vw,64px);align-items:center;padding:14px clamp(16px,6vw,96px)}
 .pg .vid{position:relative;height:min(66vh,620px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--tile);border:0;padding:0;cursor:pointer;box-shadow:0 24px 44px -26px rgba(42,26,94,.5)}
 .pg .vid video,.pg .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pg .snd{position:absolute;left:12px;bottom:12px;z-index:1;background:rgba(255,255,255,.92);color:#2a1a5e;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
@@ -120,7 +120,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .pg .by{font-size:14px;color:var(--soft)}
 .rnav{display:flex;justify-content:center;gap:10px;padding:10px 0 18px}
 @media(max-width:900px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.rack{gap:12px}.cov{padding:10px 10px 12px;gap:8px;border-radius:18px}.cov .m{font-size:23px;min-height:2em;display:flex;align-items:flex-end}.cov .ct i{display:none}.cov .lines{font-size:12.5px}.cov .lines b{font-size:18px}.cov .go{font-size:13px}.pg{grid-template-columns:1fr;align-content:start;gap:12px;overflow-y:auto}.pg .vid{height:min(52vh,460px);justify-self:center}.pg h3{margin:6px 0 8px}}
+@media(max-width:700px){.rack{gap:12px}.cov{padding:10px 10px 12px;gap:8px;border-radius:18px}.cov .m{font-size:23px;min-height:2em;display:flex;align-items:flex-end}.cov .ct i{display:none}.cov .lines{font-size:12.5px}.cov .lines b{font-size:18px}.cov .go{font-size:13px}.pg{grid-template-columns:1fr;align-content:center;gap:10px}.pg h3{font-size:30px}.pg blockquote{font-size:18px}.pg .btn{min-height:42px}.pg .vid{height:min(46vh,420px);justify-self:center}.pg h3{margin:6px 0 8px}}
 /* offers (colour bands) */
 .band-lav{background:var(--bg2)}.band-sage{background:light-dark(#eef3ea,#18241d)}
 .a-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:30px}
@@ -275,13 +275,13 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
 <section class="sec" id="work"><div class="wrap">
  <div class="head">
   <h2>Content that sounds like a friend's recommendation</h2>
-  <p class="soft" style="margin:8px 0 0">My work, sorted into magazines by niche. Tap a cover to flip through the videos inside.</p>
+  <p class="soft" style="margin:8px 0 0">My work, sorted into magazines by niche. Tap a cover, then scroll through the videos inside.</p>
  </div>
  <div class="rack" id="rack"></div>
  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Magazine" hidden>
   <div class="rtop"><b id="rtitle"></b><span id="rpage" class="tiny"></span><button type="button" class="x2" id="rclose" aria-label="Close magazine">&#215;</button></div>
   <div class="pages" id="pages"></div>
-  <div class="rnav"><button type="button" class="btn ghost" id="rprev" aria-label="Previous page">&#8592;</button><button type="button" class="btn ghost" id="rnext" aria-label="Next page">&#8594;</button></div>
+  <div class="rnav"><button type="button" class="btn ghost" id="rprev" aria-label="Previous video">&#8593;</button><span class="tiny" style="align-self:center;color:var(--soft)">Scroll or swipe up for the next video</span><button type="button" class="btn ghost" id="rnext" aria-label="Next video">&#8595;</button></div>
  </div>
 </div></section>
 
@@ -444,13 +444,13 @@ const rd=document.getElementById("reader"),pgs=document.getElementById("pages");
 const rio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting&&e.intersectionRatio>.6){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});ri=+e.target.dataset.p;document.getElementById("rpage").textContent=`Page ${ri+1} of ${cur.items.length}`;}else v.pause();}),{root:pgs,threshold:[0,.6]});
 const openMag=k=>{cur=MAGS[k];ri=0;rlast=document.activeElement;rd.style.setProperty("--rb",k%2?"light-dark(#eef3ea,#18241d)":"light-dark(#f3effb,#1f1b38)");document.getElementById("rtitle").textContent=cur.t;
  pgs.innerHTML=cur.items.map((i,p)=>{const v=V[i],q=Q[v.f];return `<article class="pg" data-p="${p}"><button class="vid" type="button" data-vi="${i}" aria-label="Play ${esc(v.brand)} with sound"><img src="posters/${esc(v.f)}.webp" alt=""><video muted loop playsinline preload="none" data-src="previews/${esc(v.f)}.mp4"></video><span class="snd">&#9654; Sound on</span></button><div><div class="kick">${esc(cur.t)} · ${esc(v.brand)}${v.tag?" · "+esc(v.tag):""}</div><h3>${esc(v.hook)}</h3>${q?`<blockquote>“${esc(q[0])}”</blockquote><div class="by">${esc(q[1])}</div>`:""}<p style="margin-top:18px"><button type="button" class="btn" data-vi="${i}">&#9654; Watch with sound</button></p></div></article>`;}).join("");
- rd.hidden=false;document.body.style.overflow="hidden";pgs.scrollLeft=0;[...pgs.children].forEach(x=>rio.observe(x));document.getElementById("rclose").focus();};
+ rd.hidden=false;document.body.style.overflow="hidden";pgs.scrollTop=0;[...pgs.children].forEach(x=>rio.observe(x));document.getElementById("rclose").focus();};
 const closeMag=()=>{[...pgs.children].forEach(x=>{rio.unobserve(x);x.querySelector("video").pause();});rd.hidden=true;document.body.style.overflow="";if(rlast)rlast.focus();};
-const goPg=dd=>{const n=Math.max(0,Math.min(cur.items.length-1,ri+dd));pgs.children[n].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});};
+const goPg=dd=>{const n=Math.max(0,Math.min(cur.items.length-1,ri+dd));pgs.children[n].scrollIntoView({behavior:"smooth",block:"start"});};
 document.getElementById("rack").addEventListener("click",e=>{const b=e.target.closest("[data-mg]");if(b)openMag(+b.dataset.mg);});
 pgs.addEventListener("click",e=>{const b=e.target.closest("[data-vi]");if(b){pgs.querySelectorAll("video").forEach(v=>v.pause());open(+b.dataset.vi);}});
 document.getElementById("rclose").onclick=closeMag;document.getElementById("rprev").onclick=()=>goPg(-1);document.getElementById("rnext").onclick=()=>goPg(1);
-document.addEventListener("keydown",e=>{if(rd.hidden||document.getElementById("player").classList.contains("open"))return;if(e.key==="Escape")closeMag();if(e.key==="ArrowRight")goPg(1);if(e.key==="ArrowLeft")goPg(-1);},true);
+document.addEventListener("keydown",e=>{if(rd.hidden||document.getElementById("player").classList.contains("open"))return;if(e.key==="Escape")closeMag();if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();goPg(1);}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();goPg(-1);}},true);
 
 const pl=document.getElementById("player"),pv=document.getElementById("pv"),pi=document.getElementById("pi");
 let last=null;
