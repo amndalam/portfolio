@@ -121,6 +121,33 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .rnav{display:flex;justify-content:center;gap:10px;padding:10px 0 18px}
 @media(max-width:900px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.rack{gap:12px}.cov{padding:10px 10px 12px;gap:8px;border-radius:18px}.cov .m{font-size:23px;min-height:2em;display:flex;align-items:flex-end}.cov .ct i{display:none}.cov .lines{font-size:12.5px}.cov .lines b{font-size:18px}.cov .go{font-size:13px}.pg{grid-template-columns:1fr;align-content:start;gap:12px;overflow-y:auto}.pg .vid{height:min(52vh,460px);justify-self:center}.pg h3{margin:6px 0 8px}}
+/* offers (colour bands) */
+.band-lav{background:var(--bg2)}.band-sage{background:light-dark(#eef3ea,#18241d)}
+.a-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.a-hero{background:var(--bg);border-radius:26px;padding:22px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px;align-items:center;box-shadow:0 20px 40px -30px rgba(42,26,94,.5)}
+.a-vid{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--tile);cursor:pointer}
+.a-vid img,.a-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-vid .snd{position:absolute;right:10px;bottom:10px;z-index:1;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);color:#2a1a5e;display:grid;place-items:center;font-size:13px}
+.a-hero h3{font-size:clamp(30px,3vw,38px);margin:8px 0 4px}
+.a-hero ul{margin:8px 0 0;padding:0;list-style:none}.a-hero li{padding:7px 0 7px 28px;position:relative}.a-hero li::before{content:"";position:absolute;left:0;top:12px;width:15px;height:15px;border-radius:50%;background:var(--sage);box-shadow:inset 0 0 0 4px var(--sageink)}
+.a-small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.a-card{background:var(--bg);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}.a-card h3{font-size:24px}.a-card p{font-size:14.5px;color:var(--soft);margin:0}.a-card a{color:var(--ink);font-weight:600;font-size:14px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg2)}.ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* process (split screen) */
+.e-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.e-side{position:sticky;top:96px}
+.vs{list-style:none;margin:0;padding:0;position:relative}.vs::before{content:"";position:absolute;left:21px;top:8px;bottom:30px;width:2px;background:var(--line)}
+.vs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:0 0 26px;position:relative}.vs .n{width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font:400 22px "Instrument Serif",serif;position:relative}.vs h3{font-size:26px;margin-bottom:4px}.vs p{margin:0}
+/* reviews (slow moving) */
+.marqw{overflow:hidden;margin-top:28px;padding-bottom:6px}
+.marq{display:flex;align-items:flex-start;gap:18px;width:max-content;animation:mq 260s linear infinite;padding-left:22px}
+.marqw:hover .marq,.marqw.paused .marq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mc{width:340px;flex:none;margin:0;background:var(--bg);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.mc img{height:30px;width:auto;max-width:140px;object-fit:contain;object-position:left}.mc blockquote{margin:0;font:400 20px/1.35 "Instrument Serif",serif}.mc figcaption{font-size:13.5px;color:var(--soft)}
+@media(max-width:860px){.a-grid,.e-wrap{grid-template-columns:1fr}.e-side{position:static}}
+@media(max-width:560px){.a-hero{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;padding:16px}.a-hero li{font-size:14.5px}.a-small{grid-template-columns:1fr}.mc{width:280px}}
+@media(prefers-reduced-motion:reduce){.marq{animation:none}.marqw{overflow-x:auto}}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .card{flex:0 0 200px;scroll-snap-align:start;aspect-ratio:9/16;position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--tile);cursor:pointer;color:#fff;text-align:left;font:inherit}
 .card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -282,33 +309,38 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
  <div><h3>Careful with wellness claims</h3><p class="soft">Nursing training keeps health messaging accurate and easy to approve.</p></div>
 </div></section>
 
-<section class="sec" id="offers"><div class="wrap">
+<section class="sec band-lav" id="offers"><div class="wrap">
  <h2>Ways we can work together</h2>
- <div class="offers">
-  <div class="offer"><h3>Ad-ready UGC <span class="pill tag">Most popular</span></h3><p class="soft">Built for Meta and TikTok ads, with script, strategy and 3 months paid ad usage included</p><div class="price">Tailored quote</div></div>
-  <div class="offer"><h3>Organic and influencer</h3><p class="soft">Reels posted on @amndalam to an engaged Australian mum audience</p><div class="price">Tailored quote</div></div>
-  <div class="offer"><h3>Raw footage and B-roll</h3><p class="soft">Clean, labelled selects in full 4K, ready for your editors</p><div class="price">Tailored quote</div></div>
-  <div class="offer"><h3>Creative strategy</h3><p class="soft">Concepts, hooks and scripts for every stage of the funnel</p><div class="price">Tailored quote</div></div>
-   <div class="offer"><h3>Small business marketing</h3><p class="soft">Creative and marketing strategy support from someone who runs a small business too. <a href="small-business/index.html">See how I help small businesses</a></p><div class="price">Tailored quote</div></div>
+ <div class="a-grid">
+  <div class="a-hero">
+   <button type="button" class="a-vid" data-hv="momcozy" aria-label="Play the Momcozy video with sound"><img src="posters/momcozy.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/momcozy.mp4"></video><span class="snd" aria-hidden="true">&#9654;</span></button>
+   <div><span class="pill" style="font-size:12px;padding:3px 10px">Most popular</span><h3>Ad-ready UGC</h3><ul><li>Built for Meta and TikTok ads</li><li>Script and strategy included</li><li>3 months paid ad usage</li></ul></div>
+  </div>
+  <div class="a-small">
+   <div class="a-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><h3>Organic and influencer</h3><p>Reels on @amndalam to an engaged Aussie mum audience</p></div>
+   <div class="a-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4M16 5v4"/></svg></span><h3>Raw footage and B-roll</h3><p>Clean, labelled 4K selects for your editors</p></div>
+   <div class="a-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span><h3>Creative strategy</h3><p>Concepts, hooks and scripts for every stage</p></div>
+   <div class="a-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10l1-5h14l1 5M4 10h16v10H4zM9 20v-5h6v5"/></svg></span><h3>Small business</h3><p>Help from someone who runs one too</p><a href="small-business/index.html">See how &#8594;</a></div>
+  </div>
  </div>
- <p class="small soft">Most brands start with one ad-ready video. Tell me your budget and goals and I'll shape a package around them, with extra hooks, whitelisting, longer usage and multi-video bundles available.</p>
+ <p class="small soft" style="margin-top:22px">Every package is a tailored quote. Most brands start with one ad-ready video, with extra hooks, whitelisting, longer usage and multi-video bundles available.</p>
 </div></section>
 
-<section class="sec" id="process" style="padding-top:0"><div class="wrap">
- <h2>From booking to final files in about two weeks</h2>
- <ol class="steps">
-  <li><h3>Book</h3><p class="soft">A simple contract and 50% deposit. Paid deposits get first priority on filming dates.</p></li>
-  <li><h3>Plan</h3><p class="soft">A few questions on goals, audience and placement, then your concept, hooks and script.</p></li>
-  <li><h3>Create</h3><p class="soft">First draft within about 14 days of script approval.</p></li>
-  <li><h3>Approve</h3><p class="soft">You review a watermarked version. Final files are released once the balance is paid.</p></li>
+<section class="sec" id="process"><div class="wrap e-wrap">
+ <div class="e-side"><h2>From booking to final files in about two weeks</h2></div>
+ <ol class="vs">
+  <li><span class="n">1</span><div><h3>Book</h3><p class="soft">A simple contract and 50% deposit. Paid deposits get first priority on filming dates.</p></div></li>
+  <li><span class="n">2</span><div><h3>Plan</h3><p class="soft">A few questions on goals, audience and placement, then your concept, hooks and script.</p></div></li>
+  <li><span class="n">3</span><div><h3>Create</h3><p class="soft">First draft within about 14 days of script approval.</p></div></li>
+  <li><span class="n">4</span><div><h3>Approve</h3><p class="soft">You review a watermarked version. Final files are released once the balance is paid.</p></div></li>
  </ol>
 </div></section>
 
-<section class="sec" id="reviews" style="padding-top:0"><div class="wrap">
- <div class="head"><div><h2>What brands are saying</h2><p class="soft" style="margin-top:8px">18 reviews from brands I&#39;ve worked with. Use the arrows or swipe to see them all.</p></div>
-  <div class="arrows"><button type="button" id="prev" aria-label="Previous review">&#8592;</button><button type="button" id="next" aria-label="Next review">&#8594;</button></div></div>
- <div class="revs" id="revs" tabindex="0" aria-label="Brand reviews"></div>
-</div></section>
+<section class="sec band-sage" id="reviews">
+ <div class="wrap head"><div><h2>What brands are saying</h2><p class="soft" style="margin-top:8px">18 reviews from brands I&#39;ve worked with. Hover or tap to pause.</p></div>
+  <button type="button" class="btn ghost" id="rvpause" aria-pressed="false" style="min-height:44px">Pause</button></div>
+ <div class="marqw" id="marqw"><div class="marq" id="revs" aria-label="Brand reviews"></div></div>
+</section>
 
 <section class="contact sec" id="contact"><div class="wrap">
  <span class="pill green">Now booking Q1 2027 · Limited spots</span>
@@ -450,12 +482,17 @@ const revs=[
  ["Hi darling, you’ve made such a perfect video!","Teresa, Veyes Beauty"]
 ];
 
-const rv=document.getElementById("revs");
-rv.innerHTML=revs.map(r=>`<figure><blockquote>“${esc(r[0])}”</blockquote><figcaption>${esc(r[1])}</figcaption></figure>`).join("");
-const step=d=>{const f=rv.querySelector("figure");rv.scrollBy({left:d*(f?f.offsetWidth+32:300),behavior:"smooth"});};
-document.getElementById("prev").addEventListener("click",()=>step(-1));
-document.getElementById("next").addEventListener("click",()=>step(1));
-rv.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+const LOGO=[["Kosi","kosi.webp"],["Temple","temple-and-webster.webp"],["Aussie Pal","aussie-pal.png"],["HelloFresh","hellofresh.webp"],["Oodie","the-oodie.webp"],["BAEBY","baeby.webp"],["Baeby","baeby.webp"],["Young Wonderer","young-wonderer.webp"],["Bhumi","bhumi.webp"],["Fuzzy","fuzzy-friends.webp"],["New You","new-you-collective.webp"],["Huckleberry","huckleberry.webp"],["Team Nutrition","team-nutrition.png"],["Gaia","gaia.webp"],["Bamboo","bamboo-homebody.png"],["NOA","noa-matcha.png"],["Crumble","crumble.png"],["Unrefined","unrefined-nutrients.webp"],["Veyes","veyes.png"]];
+const lg=n=>{const m=LOGO.find(([k])=>n.includes(k));return m?`<img src="logos/${m[1]}" alt="" loading="lazy">`:"";};
+const rv=document.getElementById("revs"),rvc=revs.map(r=>`<figure class="mc">${lg(r[1])}<blockquote>“${esc(r[0])}”</blockquote><figcaption>${esc(r[1])}</figcaption></figure>`).join("");
+rv.innerHTML=rvc+rvc.replace(/<figure class="mc">/g,'<figure class="mc" aria-hidden="true">');
+const mw=document.getElementById("marqw"),pb=document.getElementById("rvpause");
+const setP=v=>{mw.classList.toggle("paused",v);pb.setAttribute("aria-pressed",v);pb.textContent=v?"Play":"Pause";};
+pb.addEventListener("click",()=>setP(!mw.classList.contains("paused")));
+mw.addEventListener("click",()=>setP(!mw.classList.contains("paused")));
+const hv=document.querySelector(".a-vid"),hvv=hv.querySelector("video");
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!hvv.src)hvv.src=hvv.dataset.src;hvv.play().catch(()=>{});}else hvv.pause();}),{threshold:.4}).observe(hv);
+hv.addEventListener("click",()=>{hvv.pause();open(V.findIndex(v=>v.f===hv.dataset.hv));});
 
 const msg=document.getElementById("copied");
 document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("connectwithamndalam@gmail.com");msg.textContent="Email copied. Paste it into your email app.";}catch(e){msg.textContent="Select the email above to copy it";}});
