@@ -396,15 +396,15 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
    <label>Budget (AUD)<select id="sp_$"><option value="">Choose</option><option>Under $500</option><option>$500 to $1,000</option><option>$1,000 to $2,500</option><option>$2,500+</option><option>Not sure yet</option></select></label>
    <label class="w">Anything else? (optional)<textarea id="sp_x" rows="2" placeholder="e.g. launching a new product in February"></textarea></label>
   </div>
-  <details class="spprev"><summary>Preview your email</summary><div class="mailbox"><div><span>To</span>connectwithamndalam@gmail.com</div><div><span>Subject</span><b id="sp_s"></b></div><pre id="sp_body"></pre></div></details>
+  <details class="spprev"><summary>Preview your email</summary><div class="mailbox"><div><span>To</span>hello@amndalam.com</div><div><span>Subject</span><b id="sp_s"></b></div><pre id="sp_body"></pre></div></details>
   <div class="ctas"><a class="btn" id="sp_go" href="#">Send my enquiry</a><button type="button" class="btn ghost" id="sp_copy">Copy it instead</button></div>
   <p class="spmsg" id="sp_msg" role="status">Opens your email app with everything filled in.</p>
  </form>
  <p class="soft" style="margin-top:30px">Prefer to write your own email?</p>
- <p class="mail"><a href="mailto:connectwithamndalam@gmail.com?subject=Content%20collab%20enquiry" style="color:inherit">connectwithamndalam@gmail.com</a></p>
+ <p class="mail"><a href="mailto:hello@amndalam.com?subject=Content%20collab%20enquiry" style="color:inherit">hello@amndalam.com</a></p>
  <div class="ctas">
   <button class="btn" type="button" id="copy">Copy my email</button>
-  <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connectwithamndalam@gmail.com&amp;su=Content%20collab%20enquiry" target="_blank" rel="noopener">Email me in Gmail</a>
+  <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@amndalam.com&amp;su=Content%20collab%20enquiry" target="_blank" rel="noopener">Email me in Gmail</a>
  </div>
  <span id="copied" role="status"></span>
 </div></section>
@@ -562,11 +562,11 @@ const build=()=>{const n=v("sp_n"),b=v("sp_b"),w=v("sp_w"),x=v("sp_x"),need=[...
  const L=[];if(need.length)L.push("What I need: "+need.join(", "));[["How many videos","sp_q"],["Where it will run","sp_u"],["Timing","sp_t"],["Budget","sp_$"]].forEach(([k,id])=>{if(v(id))L.push(k+": "+v(id));});
  const subj=`Project enquiry${b?" from "+b:""}`;
  const body=`Hi Amanda,\n\n${b?(n?`I'm ${n} from ${b}`:`I'm from ${b}`):(n?`I'm ${n}`:"I found you through your portfolio")}${w?` (${w})`:""}.\n\n${L.length?L.join("\n")+"\n\n":""}${x?x+"\n\n":""}Could you send through some ideas and a quote?\n\nThanks${n?",\n"+n:""}`;
- g("sp_s").textContent=subj;g("sp_body").textContent=body;g("sp_go").href=`mailto:connectwithamndalam@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;return {subj,body};};
+ g("sp_s").textContent=subj;g("sp_body").textContent=body;g("sp_go").href=`mailto:hello@amndalam.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;return {subj,body};};
 g("sp").addEventListener("input",build);g("sp").addEventListener("change",build);g("sp").addEventListener("submit",e=>e.preventDefault());build();
-g("sp_copy").addEventListener("click",async()=>{const {subj,body}=build(),t=`To: connectwithamndalam@gmail.com\nSubject: ${subj}\n\n${body}`;try{await navigator.clipboard.writeText(t);g("sp_msg").textContent="Copied. Paste it into a new email to connectwithamndalam@gmail.com";}catch(e){g("spprev")?0:0;document.querySelector(".spprev").open=true;g("sp_msg").textContent="Copy the preview above into an email to connectwithamndalam@gmail.com";}});}
+g("sp_copy").addEventListener("click",async()=>{const {subj,body}=build(),t=`To: hello@amndalam.com\nSubject: ${subj}\n\n${body}`;try{await navigator.clipboard.writeText(t);g("sp_msg").textContent="Copied. Paste it into a new email to hello@amndalam.com";}catch(e){g("spprev")?0:0;document.querySelector(".spprev").open=true;g("sp_msg").textContent="Copy the preview above into an email to hello@amndalam.com";}});}
 const msg=document.getElementById("copied");
-document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("connectwithamndalam@gmail.com");msg.textContent="Email copied. Paste it into your email app.";}catch(e){msg.textContent="Select the email above to copy it";}});
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("hello@amndalam.com");msg.textContent="Email copied. Paste it into your email app.";}catch(e){msg.textContent="Select the email above to copy it";}});
 }
 </script>
 </body>

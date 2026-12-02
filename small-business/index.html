@@ -248,10 +248,10 @@ footer .wrap{border-top:1px solid #2e2a4a;padding-block:20px;display:flex;justif
  <span class="pill green">Small business enquiries</span>
  <h2>Tell me about your business</h2>
  <p class="soft">What you sell, who buys it, and what you'd love your marketing to do next.</p>
- <p class="mail"><a href="mailto:connectwithamndalam@gmail.com?subject=Small%20business%20enquiry" style="color:inherit">connectwithamndalam@gmail.com</a></p>
+ <p class="mail"><a href="mailto:hello@amndalam.com?subject=Small%20business%20enquiry" style="color:inherit">hello@amndalam.com</a></p>
  <div class="ctas">
   <button class="btn" type="button" id="copy">Copy my email</button>
-  <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connectwithamndalam@gmail.com&amp;su=Small%20business%20enquiry" target="_blank" rel="noopener">Email me in Gmail</a>
+  <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@amndalam.com&amp;su=Small%20business%20enquiry" target="_blank" rel="noopener">Email me in Gmail</a>
  </div>
  <span id="copied" role="status"></span>
 </div></section>
@@ -263,7 +263,7 @@ const OR=[2,36,91,118,295,456,322,320,470,403,283,238,204,150,117,206,416,533,58
 const ADS=[0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1];
 const mx=Math.max(...OR);document.getElementById("bars").innerHTML=OR.map((o,i)=>`<span class="${ADS[i]?"ads":""}" style="height:${(o/mx*100).toFixed(1)}%"></span>`).join("");
 const msg=document.getElementById("copied");
-document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("connectwithamndalam@gmail.com");msg.textContent="Email copied. Paste it into your email app.";}catch(e){msg.textContent="Select the email above to copy it";}});
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("hello@amndalam.com");msg.textContent="Email copied. Paste it into your email app.";}catch(e){msg.textContent="Select the email above to copy it";}});
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".trio video").forEach(v=>{v.removeAttribute("autoplay");v.pause();});
 }
 </script>
