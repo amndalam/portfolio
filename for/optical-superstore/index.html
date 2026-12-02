@@ -54,7 +54,7 @@ h2{font-size:clamp(30px,4vw,44px);text-align:center;margin-bottom:8px}
 .hooks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .hooks li{background:var(--bg2);border-radius:12px;padding:10px 14px;font-family:"Instrument Serif",serif;font-size:20px;line-height:1.3}
 .timing{text-align:center;max-width:60ch;margin:26px auto 0}
-.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
 .vids figure{margin:0}.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#ddd;display:block;cursor:pointer}
 .vids figcaption{margin-top:8px;font-size:14px;text-align:center}.vids figcaption i{font-family:"Instrument Serif",serif;font-size:19px;font-style:normal;display:block}
 @media (max-width:700px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory}.vids figure{scroll-snap-align:center}}
