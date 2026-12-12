@@ -34,7 +34,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121022);--bg2:light-dark(#f4f0fa,#1a1730);--tile:light-dark(#ece6f7,#221f3b);
 --ink:light-dark(#2a1a5e,#f2f0fb);--soft:light-dark(#55516e,#b9b5d4);--line:light-dark(#e4def2,#2e2a4a);
---acc:#C0B0E8;--sage:#D1DBCB;--sageink:#1C4026;--btn:light-dark(#2a1a5e,#f2f0fb);--btnink:light-dark(#ffffff,#2a1a5e)}
+--acc:#C0B0E8;--sage:#C2DEF4;--sageink:#153147;--btn:light-dark(#2a1a5e,#f2f0fb);--btnink:light-dark(#ffffff,#2a1a5e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -88,8 +88,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .brands{text-align:center;padding:36px 0;font-size:15px;color:var(--soft)}
 .brands strong{color:var(--ink);font-weight:500}
 
-.logos{padding:44px 0;background:light-dark(#D1DBCB,#1d2a20)}
-.logos .lhead p{color:light-dark(#1C4026,#cfe0c6)}.logos .lhead b{color:light-dark(#1C4026,#e3eedc)}
+.logos{padding:44px 0;background:light-dark(#C2DEF4,#1A252D)}
+.logos .lhead p{color:light-dark(#153147,#C2DEF4)}.logos .lhead b{color:light-dark(#153147,#DDEDF9)}
 .lhead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
 .lhead b{font:400 clamp(52px,6vw,72px)/1 "Instrument Serif",serif}
 .lhead p{max-width:440px;color:var(--soft)}
@@ -107,7 +107,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 /* magazine rack */
 .rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:30px 0 0}
 .cov{--cb:light-dark(#f3effb,#1f1b38);display:flex;flex-direction:column;gap:12px;padding:14px 14px 16px;border:1px solid var(--line);border-radius:22px;background:var(--cb);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
-.cov.sg{--cb:light-dark(#eef3ea,#18241d)}
+.cov.sg{--cb:light-dark(#EDF5FC,#161F26)}
 .cov:hover,.cov:focus-visible{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(42,26,94,.45)}
 .cov .ct{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:1.5px;color:var(--soft)}.cov .ct i{font:italic 400 16px "Instrument Serif",serif;letter-spacing:0;color:var(--ink)}
 .cov .m{font:italic 400 clamp(26px,2.4vw,32px)/1 "Instrument Serif",serif;margin:-2px 0 2px}
@@ -134,7 +134,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:900px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.rack{gap:12px}.cov{padding:10px 10px 12px;gap:8px;border-radius:18px}.cov .m{font-size:23px;min-height:2em;display:flex;align-items:flex-end}.cov .ct i{display:none}.cov .lines{font-size:12.5px}.cov .lines b{font-size:18px}.cov .go{font-size:13px}.pg{grid-template-columns:1fr;align-content:center;gap:10px}.pg>div{text-align:center;justify-self:center;max-width:420px}.pg blockquote{border-left:0;padding-left:0}.pg .kick{letter-spacing:1.5px}.pg h3{font-size:30px}.pg blockquote{font-size:18px}.pg .btn{min-height:42px}.pg .vid{height:min(46vh,420px);justify-self:center}.pg h3{margin:6px 0 8px}}
 /* offers (colour bands) */
-.band-lav{background:var(--bg2)}.band-sage{background:light-dark(#eef3ea,#18241d)}
+.band-lav{background:var(--bg2)}.band-sage{background:light-dark(#EDF5FC,#161F26)}
 .a-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:30px}
 .a-hero{background:var(--bg);border-radius:26px;padding:22px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px;align-items:center;box-shadow:0 20px 40px -30px rgba(42,26,94,.5)}
 .a-vid{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--tile);cursor:pointer}
@@ -497,7 +497,7 @@ const MAGS=[{t:"Home & Living",blurb:"Cosy homes and gifting",cats:["Home"],cv:"
 document.getElementById("rack").innerHTML=MAGS.map((m,k)=>`<button class="cov${k%2?" sg":""}" type="button" data-mg="${k}" aria-label="Open ${esc(m.t)}, ${m.items.length} videos"><span class="ct"><span>ISSUE 0${m.n}</span><i>amanda.lam</i></span><span class="m">${esc(m.t)}</span><span class="ph"><img src="posters/${esc(m.cv)}.webp" alt="" loading="lazy"><span>${m.items.length} videos</span></span><span class="lines"><b>${esc(m.blurb)}</b>${m.items.slice(0,3).map(i=>esc(V[i].brand)).join(" · ")}${m.items.length>3?" and more":""}</span><span class="go">Open issue &#8594;</span></button>`).join("");
 const rd=document.getElementById("reader"),pgs=document.getElementById("pages");let cur=null,ri=0,rlast=null;
 const rio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting&&e.intersectionRatio>.6){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});ri=+e.target.dataset.p;document.getElementById("rpage").textContent=`Page ${ri+1} of ${cur.items.length}`;}else v.pause();}),{root:pgs,threshold:[0,.6]});
-const openMag=k=>{cur=MAGS[k];ri=0;rlast=document.activeElement;rd.style.setProperty("--rb",k%2?"light-dark(#eef3ea,#18241d)":"light-dark(#f3effb,#1f1b38)");document.getElementById("rtitle").textContent=cur.t;
+const openMag=k=>{cur=MAGS[k];ri=0;rlast=document.activeElement;rd.style.setProperty("--rb",k%2?"light-dark(#EDF5FC,#161F26)":"light-dark(#f3effb,#1f1b38)");document.getElementById("rtitle").textContent=cur.t;
  pgs.innerHTML=cur.items.map((i,p)=>{const v=V[i],q=Q[v.f];return `<article class="pg" data-p="${p}"><button class="vid" type="button" data-vi="${i}" aria-label="Play ${esc(v.brand)} with sound"><img src="posters/${esc(v.f)}.webp" alt=""><video muted loop playsinline preload="none" data-src="previews/${esc(v.f)}.mp4"></video><span class="snd">&#9654; Sound on</span></button><div><div class="kick">${esc(cur.t)} · ${esc(v.brand)}${v.tag?" · "+esc(v.tag):""}</div><h3>${esc(v.hook)}</h3>${q?`<blockquote>“${esc(q[0])}”</blockquote><div class="by">${esc(q[1])}</div>`:""}<p style="margin-top:18px"><button type="button" class="btn" data-vi="${i}">&#9654; Watch with sound</button></p></div></article>`;}).join("");
  rd.hidden=false;document.body.style.overflow="hidden";pgs.scrollTop=0;[...pgs.children].forEach(x=>rio.observe(x));document.getElementById("rclose").focus();};
 const closeMag=()=>{[...pgs.children].forEach(x=>{rio.unobserve(x);x.querySelector("video").pause();});rd.hidden=true;document.body.style.overflow="";if(rlast)rlast.focus();};
